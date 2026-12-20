@@ -129,19 +129,6 @@ function colorForError(errorDegrees) {
   return `rgb(${channels.join(", ")})`;
 }
 
-function playNextArrivalSound() {
-  if (!soundReady || arrivalSounds.length === 0) return;
-
-  for (const sound of arrivalSounds) {
-    sound.pause();
-    sound.currentTime = 0;
-  }
-
-  const sound = arrivalSounds[nextSoundIndex];
-  nextSoundIndex = (nextSoundIndex + 1) % arrivalSounds.length;
-  sound.play().catch(() => {});
-}
-
 // Pass the shortest signed difference between target bearing and phone heading.
 // The sensor step can call this whenever a new compass reading arrives.
 window.setBearingError = (differenceDegrees) => {
