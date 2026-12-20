@@ -194,8 +194,8 @@ function handleOrientation(event) {
 function startCompass() {
   if (compassStarted) return;
   compassStarted = true;
-  document.querySelector("#start-hint")?.classList.add("hidden");
-
+  document.getElementById("start-hint")?.remove();
+  
   // Initialise audio while still inside the user's tap interaction.
   initialiseAudio();
 
