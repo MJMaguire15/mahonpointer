@@ -92,7 +92,7 @@ html.is-celebrating .app-screen {
 
 .navigation-arrow {
   display: block;
-  width: min(82vw, 340px);
+  width: min(52vw, 260px, calc((100vw - 48px) / 1.57), calc((100svh - 180px) / 1.57));
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 5px 0 rgb(0 0 0 / 17%)) drop-shadow(0 16px 18px rgb(0 0 0 / 13%));
