@@ -17,8 +17,10 @@ const arrivalSoundFiles = [
   "./assets/audio/New Recording 30.m4a",
   "./assets/audio/New Recording 31.m4a",
 ];
-let soundReady = false;
+let audioContext = null;
+let arrivalSoundBuffers = [];
 let nextSoundIndex = 0;
+let pendingArrivalSound = false;
 let isAligned = false;
 let compassStarted = false;
 let currentLocation = null;
@@ -29,11 +31,72 @@ const targetLocation = {
   longitude: -8.39658,
 };
 
-const arrivalSounds = arrivalSoundFiles.map((source) => {
-  const sound = new Audio(source);
-  sound.preload = "none";
-  return sound;
-});
+async function initialiseAudio() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      console.error("Web Audio API not supported");
+      return;
+    }
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    // Unlock audio directly from the user's button press.
+    await audioContext.resume();
+
+    // Load and decode all six recordings.
+    const buffers = await Promise.all(
+      arrivalSoundFiles.map(async (source) => {
+        const response = await fetch(source);
+
+        if (!response.ok) {
+          throw new Error(`Could not load ${source}`);
+        }
+
+        return await audioContext.decodeAudioData(
+          await response.arrayBuffer()
+        );
+      })
+    );
+
+    arrivalSoundBuffers = buffers;
+
+    console.log("All arrival sounds loaded");
+
+    if (pendingArrivalSound) {
+      pendingArrivalSound = false;
+      playNextArrivalSound();
+    }
+
+  } catch (error) {
+    console.error("Audio initialisation failed:", error);
+  }
+}
+
+function playNextArrivalSound() {
+  if (!audioContext || arrivalSoundBuffers.length === 0) {
+    pendingArrivalSound = true;
+    return;
+  }
+
+  if (audioContext.state !== "running") {
+    pendingArrivalSound = true;
+    return;
+  }
+
+  const buffer = arrivalSoundBuffers[nextSoundIndex];
+
+  nextSoundIndex = (nextSoundIndex + 1) % arrivalSoundBuffers.length;
+
+  const source = audioContext.createBufferSource();
+  source.buffer = buffer;
+  source.connect(audioContext.destination);
+  source.start(0);
+}
 
 const heatmapStops = Array.from({ length: 37 }, (_, index) => {
   const degrees = index * 5;
@@ -144,7 +207,9 @@ function handleOrientation(event) {
 function startCompass() {
   if (compassStarted) return;
   compassStarted = true;
-  soundReady = true;
+
+  // Initialise audio while still inside the user's tap interaction.
+  initialiseAudio();
 
   if (navigator.geolocation) {
     navigator.geolocation.watchPosition(
