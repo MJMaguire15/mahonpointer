@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Mahon Pointer — a compass for Mahon Point." />
+    <title>Mahon Pointer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-screen">
+      <h1 class="app-title">Mahon Pointer</h1>
+
+      <div class="pointer-stage">
+        <button class="navigation-button" id="start-compass" type="button" aria-label="Start compass">
+          <svg class="navigation-arrow" viewBox="0 0 100 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="navigation-arrow-clip">
+                <path d="M50 3 C53.5 3 56 5 57.4 8.1 L97.5 103.2 C101.1 111.8 95.4 118.4 88.4 118.4 C86.5 118.4 84.5 118 82.4 117 L50 103.2 L17.6 117 C15.5 118 13.5 118.4 11.6 118.4 C4.6 118.4 -1.1 111.8 2.5 103.2 L42.6 8.1 C44 5 46.5 3 50 3Z" />
+              </clipPath>
+            </defs>
+            <path class="arrow-fill" d="M50 3 C53.5 3 56 5 57.4 8.1 L97.5 103.2 C101.1 111.8 95.4 118.4 88.4 118.4 C86.5 118.4 84.5 118 82.4 117 L50 103.2 L17.6 117 C15.5 118 13.5 118.4 11.6 118.4 C4.6 118.4 -1.1 111.8 2.5 103.2 L42.6 8.1 C44 5 46.5 3 50 3Z" />
+            <image class="arrow-portrait" href="./assets/illustrations/mahon-pointer-cartoon.png" x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMin slice" clip-path="url(#navigation-arrow-clip)" />
+            <path class="arrow-outline" d="M50 3 C53.5 3 56 5 57.4 8.1 L97.5 103.2 C101.1 111.8 95.4 118.4 88.4 118.4 C86.5 118.4 84.5 118 82.4 117 L50 103.2 L17.6 117 C15.5 118 13.5 118.4 11.6 118.4 C4.6 118.4 -1.1 111.8 2.5 103.2 L42.6 8.1 C44 5 46.5 3 50 3Z" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="signature">Mark Maguire</p>
+    </main>
+  </body>
+</html>
